@@ -1,0 +1,1 @@
+MMCE Complement 1.3.0 · [GitHub](https://github.com/Greediest-Studio/MMCE-Complement) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/modularmachinery-community-edition-complement) · [Issues](https://github.com/Greediest-Studio/MMCE-Complement/issues)

@@ -1,0 +1,49 @@
+# MMCE Complement Wiki
+
+MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edition（MMCE）](https://www.curseforge.com/minecraft/mc-mods/modular-machinery-community-edition) 附属模组。它为整合包作者提供附属模块结构、配方条件、自动化仓室、高并行处理组件，以及 AE2、Flux Networks 和 Mekanism 等兼容能力。
+
+当前文档对应版本：**1.3.0**。
+
+> 本 Wiki 主要面向整合包作者。玩家可以从“组件总览”开始；机器 JSON 与脚本作者建议依次阅读“快速开始 → 附属模块 → CraftTweaker API → 配置参考”。
+
+## 从这里开始
+
+- [[安装、依赖与快速开始|Getting-Started]]
+- [[组件与注册名总览|Components-Overview]]
+- [[附属模块系统|Attachment-Modules]]
+- [[性能仓：线程、超频、加速与批处理|Performance-Hatches]]
+- [[多重流体仓|Fluid-Hatches]]
+- [[输入、输出、数据与自循环总成|Assemblies]]
+- [[ME、Flux 与其他网络兼容|Network-Integration]]
+- [[流体释能与过滤输出仓|Special-Hatches]]
+- [[CraftTweaker API|CraftTweaker-API]]
+- [[配置文件参考|Configuration]]
+- [[常见问题与故障排查|Troubleshooting]]
+- [[1.3.0 更新内容|Version-1.3.0]]
+
+## 主要能力
+
+### 附属模块
+
+在原有 MMCE 主结构之外，为同一台机器声明多个可独立检测的多方块模块。模块支持父子依赖、互斥、作为升级、JEI 分页预览、父模块合并预览，以及 CraftTweaker 配方启用条件。
+
+### 高阶仓室
+
+- 线程仓、超频仓、加速仓和批处理仓改变工厂线程、耗能、理论配方时间与单批并行。
+- 四重/九重流体输入输出仓减少结构占地并支持 Mekanism 气体。
+- 五级输入、输出与数据输入总成把物品和流体能力集中在一个模块化方块中。
+- 自循环总成专门处理概率消耗、自增殖和循环配方。
+- 流体释能输入仓把整合包配置的流体直接转化为机器能源。
+- 过滤物品/流体输出仓以 JEI 幽灵标记实现强制产物分流。
+
+### 网络兼容
+
+按已安装模组动态注册 Flux Networks、AE2 Extended Life、CrazyAE、Modular Magic 和 Mekanism 相关组件。未安装对应依赖时，相关可选组件不会注册。
+
+## 重要链接
+
+- [CurseForge 项目页](https://www.curseforge.com/minecraft/mc-mods/modularmachinery-community-edition-complement)
+- [GitHub 源码与问题反馈](https://github.com/Greediest-Studio/MMCE-Complement)
+- [发布版本](https://github.com/Greediest-Studio/MMCE-Complement/releases)
+- [[English summary|English-Home]]
+
