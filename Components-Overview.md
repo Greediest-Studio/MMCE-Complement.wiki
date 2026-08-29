@@ -40,6 +40,26 @@
 | ME 机械魔力输入总线 | `me_mana_input_bus` | AE2 EL + CrazyAE + Modular Magic |
 | ME 机械魔力输出总线 | `me_mana_output_bus` | AE2 EL + CrazyAE + Modular Magic |
 | ME 机械矿物词典输入总线 | `me_ore_dict_input_bus` | AE2 EL + MMCE ME 物品总线 |
+| ME 物品库存输入总线 | `me_item_inventory_input_bus` | AE2 EL |
+| ME 流体库存输入总线 | `me_fluid_inventory_input_bus` | AE2 EL |
+| ME 气体库存输入总线 | `me_gas_inventory_input_bus` | AE2 EL + Mekanism Energistics |
+| ME 机械输入总成 | `me_input_assembly` | AE2 EL |
+| ME 机械库存输入总成 | `me_inventory_input_assembly` | AE2 EL |
+| ME 机械输出总成 | `me_output_assembly` | AE2 EL |
+| ME 机械全暴露总成 | `me_full_exposure_assembly` | AE2 EL |
+| ME 机械样板供应器 II | `me_pattern_provider_ii` | AE2 EL |
+| ME 频道输入仓 | `me_channel_input_hatch` | AE2 EL |
+| ME 连接共享仓 | `me_connection_share_hatch` | AE2 EL；[使用说明](Network-Integration) |
+
+## 红石仓室
+
+| 组件 | 注册路径 | 用途 |
+| --- | --- | --- |
+| 红石控制仓 | `redstone_control_hatch` | 按仓室自身红石信号和阈值暂停机器 |
+| 红石信号输入仓 | `redstone_signal_input_hatch` | 读取并聚合同名红石数据值 |
+| 红石信号输出仓 | `redstone_signal_output_hatch` | 将控制器脚本数值输出为红石强度 |
+
+详细接线、阈值、聚合方式和脚本示例见[红石仓室与数据接口](Redstone-Hatches)。
 
 ## 工具
 
