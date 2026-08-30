@@ -7,6 +7,7 @@
 **机制与组件**
 
 - [[附属模块系统|Attachment-Modules]]
+- [[红石仓|Redstone-Hatches]]
 - [[性能仓|Performance-Hatches]]
 - [[多重流体仓|Fluid-Hatches]]
 - [[各类总成|Assemblies]]
