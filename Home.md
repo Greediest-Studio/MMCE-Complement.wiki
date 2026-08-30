@@ -20,7 +20,6 @@ MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edit
 - [[CraftTweaker API|CraftTweaker-API]]
 - [[配置文件参考|Configuration]]
 - [[常见问题与故障排查|Troubleshooting]]
-- [[1.3.0 更新内容|Version-1.3.0]]
 
 ## 主要能力
 
