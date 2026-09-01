@@ -2,7 +2,7 @@
 
 MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edition（MMCE）](https://www.curseforge.com/minecraft/mc-mods/modular-machinery-community-edition) 附属模组。它为整合包作者提供附属模块结构、配方条件、自动化仓室、高并行处理组件，以及 AE2、Flux Networks 和 Mekanism 等兼容能力。
 
-当前文档对应版本：**1.4.2**。
+当前文档对应版本：**1.4.4**。
 
 > 本 Wiki 主要面向整合包作者。玩家可以从“组件总览”开始；机器 JSON 与脚本作者建议依次阅读“快速开始 → 附属模块 → CraftTweaker API → 配置参考”。
 
@@ -15,11 +15,18 @@ MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edit
 - [[多重流体仓|Fluid-Hatches]]
 - [[输入、输出、数据与自循环总成|Assemblies]]
 - [[ME、Flux 与其他网络兼容|Network-Integration]]
-- [[红石仓室与数据接口|Redstone-Hatches]]
+- [[红石仓室与数据接口|Redstone-Hatches]]`r`n- [[物品、流体与气体催化剂|Catalysts]]
+- [[ME 库存输入总线|ME-Inventory-Buses]]
+- [[ME 机械总成|ME-Assemblies]]
+- [[ME 机械样板供应器 II|ME-Pattern-Provider-II]]
+- [[ME 频道输入仓|ME-Channel]]
+- [[红石控制与信号接口|Redstone-Hatches]]
 - [[流体释能与过滤输出仓|Special-Hatches]]
 - [[CraftTweaker API|CraftTweaker-API]]
 - [[配置文件参考|Configuration]]
-- [[常见问题与故障排查|Troubleshooting]]
+- [[常见问题与故障排查|Troubleshooting]]`r`n- [[1.4.4 更新内容|Version-1.4.4]]
+- [[1.4.0 更新内容|Version-1.4.0]]
+- [[1.3.0 历史内容|Version-1.3.0]]
 
 ## 主要能力
 
@@ -38,7 +45,11 @@ MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edit
 
 ### 网络兼容
 
-按已安装模组动态注册 Flux Networks、AE2 Extended Life、CrazyAE、Modular Magic 和 Mekanism 相关组件。未安装对应依赖时，相关可选组件不会注册。
+按已安装模组动态注册 Flux Networks、AE2 Extended Life、CrazyAE、Modular Magic 和 Mekanism 相关组件。1.4.0 新增了四种 ME 库存输入总线、四种混合 ME 总成、144 槽样板供应器 II，以及运行时动态占用频道的 ME 频道输入仓。未安装对应依赖时，相关可选组件不会注册。
+
+### 红石与脚本接口
+
+红石控制仓可以按 1～15 的阈值暂停机器；命名红石信号输入/输出仓则把外部红石强度作为脚本可读写的数据。CraftTweaker 同时提供 `.addMEChannelInput(int)`、红石数据注册以及控制器读写 API。
 
 ## 重要链接
 

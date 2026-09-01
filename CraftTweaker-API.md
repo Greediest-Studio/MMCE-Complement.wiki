@@ -1,6 +1,32 @@
 # CraftTweaker API
 
+## 催化剂输入
+
+```zenscript
+.addFluidCatalystInput(ILiquidStack stack, string[] tooltips, RecipeModifier[] modifiers) as RecipePrimer
+.addGasCatalystInput(IGasStack stack, string[] tooltips, RecipeModifier[] modifiers) as RecipePrimer
+.setMaxCatalyst(int max) as RecipePrimer
+```
+
+流体和气体催化剂与 MMCE 原版物品催化剂拥有相同的可选检查、chance 消耗和 modifier 语义。`setMaxCatalyst` 只限制一次运行最多实际激活的催化剂种类；配方仍可声明更多催化剂。未选中的催化剂不会抽取或应用 modifier。气体方法需要 Mekanism。
+
 本模组扩展 MMCE 的 `RecipePrimer` 与 `IMachineController`。
+
+## ME 频道输入
+
+```zenscript
+.addMEChannelInput(int amount) as RecipePrimer
+```
+
+`amount` 必须是大于 0 的整数。配方开始前会检查同一机器的全部频道仓是否位于同一 AE 网络且可提供足够频道；运行期间保持占用，不足时暂停。完整规则见 [[ME 频道输入仓|ME-Channel]]。
+
+```zenscript
+mods.modularmachinery.RecipeBuilder.newBuilder(
+    "channel_recipe", "my_machine", 200
+)
+    .addMEChannelInput(8)
+    .build();
+```
 
 ## 配方模块条件
 
@@ -68,9 +94,39 @@ MMEvents.onControllerGUIRender("elysia_reactor", function(event as ControllerGUI
 
 如果始终显示“无”，依次确认：主结构最近执行过检测、模块结构与旋转坐标正确、父模块生效、没有冲突模块、脚本 ID 与 JSON 大小写完全一致。可用 `/data get block` 或 NBT 工具检查控制器的 `mmceComplementModules`；有效模块应出现在该列表中。
 
+## 命名红石数据
+
+注册机器专属数据名：
+
+```zenscript
+import mods.mmce_complement.RedstoneInterface;
+
+RedstoneInterface.newRedstone(
+    "mymod:my_machine", "temperature"
+).build(); // operator=0，最大值
+
+RedstoneInterface.newRedstone(
+    "mymod:my_machine", "pressure", 1
+).build(); // 最小值
+
+RedstoneInterface.newRedstone(
+    "mymod:my_machine", "throughput", 2
+).build(); // 求和
+```
+
+在控制器事件 tick 中使用：
+
+```zenscript
+val input = controller.getRedstone("temperature");
+controller.setRedstone("throughput", 15);
+```
+
+`setRedstone` 只接受当前机器事件 tick 的输出，数值自动限制在 0～15；仓室标签必须与脚本名称一致。完整规则见 [[红石控制与信号接口|Redstone-Hatches]]。
+
 ## 脚本设计建议
 
 - 模块 ID 使用稳定的 ASCII `snake_case`，发布后不要随意重命名。
 - `moduleList` 适合动态 GUI/诊断，配方判定直接使用 `withModule`/`withoutModule`。
 - 不要把 `as-upgrade` 与 `hasModule` 混为一谈：`as-upgrade=false` 只关闭同名升级，不会阻止模块本身生效。
+- `addMEChannelInput`、红石注册和控制器红石 API 都应使用稳定名称；发布后修改名称会使旧机器 GUI 标签和脚本不再对应。
 

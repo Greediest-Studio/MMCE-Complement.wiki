@@ -12,6 +12,9 @@
 | 超频仓 | `overclock_hatch` | 6 级 |
 | 加速仓 | `accelerator_hatch` | 8 级 |
 | 批处理仓 | `batch_hatch` | 1 级，GUI 配置最大批处理时间 |
+| 红石控制仓 | `redstone_control_hatch` | 1 级，红石阈值暂停机器 |
+| 红石信号输入仓 | `redstone_signal_input_hatch` | 1 级，命名红石数据输入 |
+| 红石信号输出仓 | `redstone_signal_output_hatch` | 1 级，命名红石数据输出 |
 
 ## 流体与总成
 
@@ -40,15 +43,15 @@
 | ME 机械魔力输入总线 | `me_mana_input_bus` | AE2 EL + CrazyAE + Modular Magic |
 | ME 机械魔力输出总线 | `me_mana_output_bus` | AE2 EL + CrazyAE + Modular Magic |
 | ME 机械矿物词典输入总线 | `me_ore_dict_input_bus` | AE2 EL + MMCE ME 物品总线 |
-| ME 物品库存输入总线 | `me_item_inventory_input_bus` | AE2 EL |
-| ME 流体库存输入总线 | `me_fluid_inventory_input_bus` | AE2 EL |
-| ME 气体库存输入总线 | `me_gas_inventory_input_bus` | AE2 EL + Mekanism Energistics |
-| ME 机械输入总成 | `me_input_assembly` | AE2 EL |
-| ME 机械库存输入总成 | `me_inventory_input_assembly` | AE2 EL |
-| ME 机械输出总成 | `me_output_assembly` | AE2 EL |
-| ME 机械全暴露总成 | `me_full_exposure_assembly` | AE2 EL |
-| ME 机械样板供应器 II | `me_pattern_provider_ii` | AE2 EL |
-| ME 频道输入仓 | `me_channel_input_hatch` | AE2 EL |
+| ME 机械物品库存输入总线 | `me_item_inventory_input_bus` | AE2 EL + MMCE ME 物品组件 |
+| ME 机械流体库存输入总线 | `me_fluid_inventory_input_bus` | AE2 EL + MMCE ME 流体组件 |
+| ME 机械气体库存输入总线 | `me_gas_inventory_input_bus` | AE2 EL + Mekanism + Mekanism Energistics |
+| ME 机械输入总成 | `me_input_assembly` | AE2 EL + Mekanism Energistics，16 个混合槽 |
+| ME 机械库存输入总成 | `me_inventory_input_assembly` | 同上，主动拉取与永久保留库存 |
+| ME 机械输出总成 | `me_output_assembly` | 同上，16 个混合输出槽 |
+| ME 机械全暴露总成 | `me_full_exposure_assembly` | 同上，无过滤器，全库存暴露 |
+| ME 机械样板供应器 II | `me_pattern_provider_ii` | AE2 EL + MMCE ME 物品组件，144 个样板槽 |
+| ME 频道输入仓 | `me_channel_input_hatch` | AE2 EL + MMCE ME 物品组件，配方运行时动态占用频道 |
 | ME 连接共享仓 | `me_connection_share_hatch` | AE2 EL；[使用说明](Network-Integration) |
 
 ## 红石仓室
@@ -59,7 +62,7 @@
 | 红石信号输入仓 | `redstone_signal_input_hatch` | 读取并聚合同名红石数据值 |
 | 红石信号输出仓 | `redstone_signal_output_hatch` | 将控制器脚本数值输出为红石强度 |
 
-详细接线、阈值、聚合方式和脚本示例见[红石仓室与数据接口](Redstone-Hatches)。
+详细接线、阈值、聚合方式和脚本示例见[[红石仓室与数据接口|Redstone-Hatches]]。
 
 ## 工具
 
@@ -73,4 +76,6 @@
 - 九重系列从中型开始，没有微型和小型。
 - 总成系列：小型、中型、大型、巨型、超级。
 - 某些旧 metadata 为保持存档兼容并不按显示顺序连续。用注册名 + 正确 metadata 引用，不要随意重排已有存档中的方块。
+
+详细使用方式见 [[ME 库存输入总线|ME-Inventory-Buses]]、[[ME 机械总成|ME-Assemblies]]、[[ME 机械样板供应器 II|ME-Pattern-Provider-II]]、[[ME 频道输入仓|ME-Channel]]和[[红石控制与信号接口|Redstone-Hatches]]。
 
