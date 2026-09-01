@@ -16,14 +16,16 @@
 - [[ME 机械总成|ME-Assemblies]]
 - [[样板供应器 II|ME-Pattern-Provider-II]]
 - [[ME 频道输入仓|ME-Channel]]
-- [[红石仓与数据接口|Redstone-Hatches]]`r`n- [[三种催化剂|Catalysts]]
+- [[红石仓与数据接口|Redstone-Hatches]]
+- [[三种催化剂|Catalysts]]
 - [[流体释能与过滤输出|Special-Hatches]]
 
 **整合包开发**
 
 - [[CraftTweaker API|CraftTweaker-API]]
 - [[配置文件参考|Configuration]]
-- [[故障排查|Troubleshooting]]`r`n- [[1.4.4 更新内容|Version-1.4.4]]
+- [[故障排查|Troubleshooting]]
+- [[1.4.4 更新内容|Version-1.4.4]]
 - [[1.4.0 更新内容|Version-1.4.0]]
 
 **Language**
