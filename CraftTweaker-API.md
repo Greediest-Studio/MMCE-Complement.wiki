@@ -144,9 +144,9 @@ mods.modularmachinery.RecipeBuilder.newBuilder("dynamic", "my_machine", 200)
 - `.addGasModifier(function(controller, gas))` 可修改气体种类和数量。为兼容可选 Mekanism 依赖，ZenScript 中参数/返回值表现为 `IIngredient`，运行时必须是 `IGasStack`。
 - 修改结果会用于输出空间预检、并行数量计算和最终写入。
 
-## 流体/气体预览 NBT与气体 Tooltip
+## 流体预览 NBT 与气体 Tooltip
 
-统一使用 MMCE 原版拼写 `.setPreViewNBT(IData)`，现在可用于物品、流体和气体输入/输出：
+`.setPreViewNBT(IData)` 可用于物品和流体输入/输出：
 
 ```zenscript
 recipe
@@ -155,11 +155,10 @@ recipe
 
 recipe
     .addGasOutput(<gas:hydrogen> * 1000)
-    .setPreViewNBT({mode: "high_purity"})
     .setGasTooltip("纯度：高", "经过压缩处理");
 ```
 
-流体 NBT 会显示在 JEI 流体槽中。Mekanism `GasStack` 不支持任意 NBT，因此气体 NBT 仅作为 JEI 预览元数据，不影响实际匹配或输出。`.addGasTooltip(String...)` 追加提示行，`.setGasTooltip(String...)` 覆盖此前由本扩展添加的提示行；两者均支持气体输入和输出。`.setPreviewNBT(IData)` 不再作为独立拼写提供。
+流体 NBT 会显示在 JEI 流体槽中，不影响实际匹配或输出。气体不支持 `.setPreViewNBT(IData)`；Mekanism `GasStack` 不支持任意 NBT，气体仅提供 Tooltip API。`.addGasTooltip(String...)` 追加提示行，`.setGasTooltip(String...)` 覆盖此前由本扩展添加的提示行；两者均支持气体输入和输出。
 
 ## 脚本设计建议
 
