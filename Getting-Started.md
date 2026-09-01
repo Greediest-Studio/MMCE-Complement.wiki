@@ -7,7 +7,7 @@
 - 必需：Modular Machinery Community Edition、GeckoLib 3
 - CraftTweaker：MMCE 本身的脚本环境需要它；本模组的附属模块脚本 API 也依赖该环境
 
-把 `mmce_complement-1.4.0.jar` 放入客户端和服务端的 `mods` 文件夹。多人游戏必须保证两端版本一致；升级前请先备份世界和配置。
+把 `mmce_complement-1.4.4.jar` 放入客户端和服务端的 `mods` 文件夹。多人游戏必须保证两端版本一致；升级前请先备份世界和配置。
 
 ## 可选兼容
 

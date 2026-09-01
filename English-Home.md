@@ -1,6 +1,6 @@
 # MMCE Complement Wiki
 
-MMCE Complement is an add-on for Modular Machinery Community Edition on Minecraft 1.12.2. This Wiki documents **version 1.4.0**.
+MMCE Complement is an add-on for Modular Machinery Community Edition on Minecraft 1.12.2. This Wiki documents **version 1.4.4**.
 
 It provides attachment-module multiblocks, performance and fluid hatches, compact item/fluid/gas assemblies, named redstone interfaces, AE2 recipe-time channel allocation, advanced ME inventory buses, a 144-slot pattern provider, and optional Flux Networks/CrazyAE/Mekanism integrations.
 
