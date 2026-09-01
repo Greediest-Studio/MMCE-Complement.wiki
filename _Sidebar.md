@@ -25,7 +25,6 @@
 - [[配置文件参考|Configuration]]
 - [[故障排查|Troubleshooting]]`r`n- [[1.4.4 更新内容|Version-1.4.4]]
 - [[1.4.0 更新内容|Version-1.4.0]]
-- [[1.3.0 历史内容|Version-1.3.0]]
 
 **Language**
 
