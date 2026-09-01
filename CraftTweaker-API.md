@@ -123,6 +123,44 @@ controller.setRedstone("throughput", 15);
 
 `setRedstone` 只接受当前机器事件 tick 的输出，数值自动限制在 0～15；仓室标签必须与脚本名称一致。完整规则见 [[红石控制与信号接口|Redstone-Hatches]]。
 
+## 流体与气体输出修改器
+
+MMCE Complement 为 `RecipePrimer` 提供以下输出修改器。修改器必须紧跟对应的流体或气体输出，多个修改器按声明顺序执行：
+
+```zenscript
+mods.modularmachinery.RecipeBuilder.newBuilder("dynamic", "my_machine", 200)
+    .addFluidOutput(<liquid:water> * 1000)
+    .addFluidModifier(function(controller, liquid) {
+        return <liquid:lava> * (liquid.amount * 2);
+    })
+    .addGasOutput(<gas:hydrogen> * 1000)
+    .addGasModifier(function(controller, gas) {
+        return <gas:oxygen> * (gas.amount * 2);
+    })
+    .build();
+```
+
+- `.addFluidModifier(function(controller, liquid) as ILiquidStack)` 可修改流体种类、数量和 NBT；返回 `null` 或非正数量会取消该输出。
+- `.addGasModifier(function(controller, gas))` 可修改气体种类和数量。为兼容可选 Mekanism 依赖，ZenScript 中参数/返回值表现为 `IIngredient`，运行时必须是 `IGasStack`。
+- 修改结果会用于输出空间预检、并行数量计算和最终写入。
+
+## 流体/气体预览 NBT与气体 Tooltip
+
+统一使用 MMCE 原版拼写 `.setPreViewNBT(IData)`，现在可用于物品、流体和气体输入/输出：
+
+```zenscript
+recipe
+    .addFluidOutput(<liquid:water> * 1000)
+    .setPreViewNBT({Potion: "healing"});
+
+recipe
+    .addGasOutput(<gas:hydrogen> * 1000)
+    .setPreViewNBT({mode: "high_purity"})
+    .setGasTooltip("纯度：高", "经过压缩处理");
+```
+
+流体 NBT 会显示在 JEI 流体槽中。Mekanism `GasStack` 不支持任意 NBT，因此气体 NBT 仅作为 JEI 预览元数据，不影响实际匹配或输出。`.addGasTooltip(String...)` 追加提示行，`.setGasTooltip(String...)` 覆盖此前由本扩展添加的提示行；两者均支持气体输入和输出。`.setPreviewNBT(IData)` 不再作为独立拼写提供。
+
 ## 脚本设计建议
 
 - 模块 ID 使用稳定的 ASCII `snake_case`，发布后不要随意重命名。

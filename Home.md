@@ -2,7 +2,7 @@
 
 MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edition（MMCE）](https://www.curseforge.com/minecraft/mc-mods/modular-machinery-community-edition) 附属模组。它为整合包作者提供附属模块结构、配方条件、自动化仓室、高并行处理组件，以及 AE2、Flux Networks 和 Mekanism 等兼容能力。
 
-当前文档对应版本：**1.4.4**。
+当前文档对应版本：**1.4.5**。
 
 > 本 Wiki 主要面向整合包作者。玩家可以从“组件总览”开始；机器 JSON 与脚本作者建议依次阅读“快速开始 → 附属模块 → CraftTweaker API → 配置参考”。
 
@@ -26,6 +26,7 @@ MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edit
 - [[CraftTweaker API|CraftTweaker-API]]
 - [[配置文件参考|Configuration]]
 - [[常见问题与故障排查|Troubleshooting]]
+- [[1.4.5 更新内容|Version-1.4.5]]
 - [[1.4.4 更新内容|Version-1.4.4]]
 - [[1.4.0 更新内容|Version-1.4.0]]
 
