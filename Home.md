@@ -15,7 +15,8 @@ MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edit
 - [[多重流体仓|Fluid-Hatches]]
 - [[输入、输出、数据与自循环总成|Assemblies]]
 - [[ME、Flux 与其他网络兼容|Network-Integration]]
-- [[红石仓室与数据接口|Redstone-Hatches]]`r`n- [[物品、流体与气体催化剂|Catalysts]]
+- [[红石仓室与数据接口|Redstone-Hatches]]
+- [[物品、流体与气体催化剂|Catalysts]]
 - [[ME 库存输入总线|ME-Inventory-Buses]]
 - [[ME 机械总成|ME-Assemblies]]
 - [[ME 机械样板供应器 II|ME-Pattern-Provider-II]]
@@ -24,7 +25,8 @@ MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edit
 - [[流体释能与过滤输出仓|Special-Hatches]]
 - [[CraftTweaker API|CraftTweaker-API]]
 - [[配置文件参考|Configuration]]
-- [[常见问题与故障排查|Troubleshooting]]`r`n- [[1.4.4 更新内容|Version-1.4.4]]
+- [[常见问题与故障排查|Troubleshooting]]
+- [[1.4.4 更新内容|Version-1.4.4]]
 - [[1.4.0 更新内容|Version-1.4.0]]
 
 ## 主要能力
