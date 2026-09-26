@@ -1,4 +1,4 @@
-**MMCE Complement 1.4.5**
+**MMCE Complement 1.5.0**
 
 - [[Wiki 首页|Home]]
 - [[安装与快速开始|Getting-Started]]
@@ -25,6 +25,7 @@
 - [[CraftTweaker API|CraftTweaker-API]]
 - [[配置文件参考|Configuration]]
 - [[故障排查|Troubleshooting]]
+- [[1.5.0 更新内容|Version-1.5.0]]
 - [[1.4.5 更新内容|Version-1.4.5]]
 - [[1.4.4 更新内容|Version-1.4.4]]
 - [[1.4.0 更新内容|Version-1.4.0]]

@@ -2,7 +2,7 @@
 
 MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edition（MMCE）](https://www.curseforge.com/minecraft/mc-mods/modular-machinery-community-edition) 附属模组。它为整合包作者提供附属模块结构、配方条件、自动化仓室、高并行处理组件，以及 AE2、Flux Networks 和 Mekanism 等兼容能力。
 
-当前文档对应版本：**1.4.5**。
+当前文档对应版本：**1.5.0**。
 
 > 本 Wiki 主要面向整合包作者。玩家可以从“组件总览”开始；机器 JSON 与脚本作者建议依次阅读“快速开始 → 附属模块 → CraftTweaker API → 配置参考”。
 
@@ -26,6 +26,7 @@ MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edit
 - [[CraftTweaker API|CraftTweaker-API]]
 - [[配置文件参考|Configuration]]
 - [[常见问题与故障排查|Troubleshooting]]
+- [[1.5.0 更新内容|Version-1.5.0]]
 - [[1.4.5 更新内容|Version-1.4.5]]
 - [[1.4.4 更新内容|Version-1.4.4]]
 - [[1.4.0 更新内容|Version-1.4.0]]
@@ -47,7 +48,11 @@ MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edit
 
 ### 网络兼容
 
-按已安装模组动态注册 Flux Networks、AE2 Extended Life、CrazyAE、Modular Magic 和 Mekanism 相关组件。1.4.0 新增了四种 ME 库存输入总线、四种混合 ME 总成、144 槽样板供应器 II，以及运行时动态占用频道的 ME 频道输入仓。未安装对应依赖时，相关可选组件不会注册。
+按已安装模组动态注册 Flux Networks、AE2 Extended Life 或 AE2S、CrazyAE、Modular Magic 和 Mekanism 相关组件。1.4.0 新增了四种 ME 库存输入总线、四种混合 ME 总成、144 槽样板供应器 II，以及运行时动态占用频道的 ME 频道输入仓。1.5.0 新增 MMCE Addons 的可配置生物群系/维度检测仓与机械绑定工具，并支持 TOPCE 显示绑定内容。未安装对应依赖时，相关可选组件不会注册。
+
+### 可配置检测仓（MMCE Addons）
+
+安装 MMCE Addons 后会注册 `configurable_biome_provider` 和 `configurable_dimension_provider`。机械绑定工具潜行右键可记录当前维度与生物群系；再用记录过的工具右键对应仓室即可写入绑定值。未绑定时仓室读取实际所在位置，绑定后始终读取记录值。安装 The One Probe CE 后，TOP 信息会显示绑定内容。
 
 ### 红石与脚本接口
 

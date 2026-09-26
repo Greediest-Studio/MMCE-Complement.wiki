@@ -54,6 +54,13 @@
 | ME 频道输入仓 | `me_channel_input_hatch` | AE2 EL + MMCE ME 物品组件，配方运行时动态占用频道 |
 | ME 连接共享仓 | `me_connection_share_hatch` | AE2 EL；[使用说明](Network-Integration) |
 
+## MMCE Addons 组件
+
+| 组件 | 注册路径 | 注册条件 |
+| --- | --- | --- |
+| 可配置生物群系检测仓 | `configurable_biome_provider` | MMCE Addons |
+| 可配置维度检测仓 | `configurable_dimension_provider` | MMCE Addons |
+
 ## 红石仓室
 
 | 组件 | 注册路径 | 用途 |
@@ -69,6 +76,7 @@
 | 物品 | 注册路径 | 用途 |
 | --- | --- | --- |
 | 附属模块区域选择工具 | `attachment_construct_tool` | 与 MMCE 原工具共享选区，并导出可直接放入 `modules` 的对象 |
+| 机械绑定工具 | `mechanical_binding_tool` | MMCE Addons；潜行右键记录当前维度和生物群系 |
 
 ## 等级命名
 

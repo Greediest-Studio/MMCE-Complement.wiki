@@ -1,8 +1,14 @@
 # MMCE Complement Wiki
 
-MMCE Complement is an add-on for Modular Machinery Community Edition on Minecraft 1.12.2. This Wiki documents **version 1.4.5**.
+MMCE Complement is an add-on for Modular Machinery Community Edition on Minecraft 1.12.2. This Wiki documents **version 1.5.0**.
 
 It provides attachment-module multiblocks, performance and fluid hatches, compact item/fluid/gas assemblies, named redstone interfaces, AE2 recipe-time channel allocation, advanced ME inventory buses, a 144-slot pattern provider, and optional Flux Networks/CrazyAE/Mekanism integrations.
+
+Version 1.5.0 also supports either AE2 Extended Life or AE2S, and adds optional MMCE Addons configurable biome/dimension detector hatches with a mechanical binding tool. The One Probe CE can show their bound values.
+
+## Configurable detector hatches
+
+With MMCE Addons installed, `configurable_biome_provider` and `configurable_dimension_provider` are registered. Sneak-right-click with the `mechanical_binding_tool` to record the current biome and dimension, then right-click the matching hatch with the recorded tool to bind it. An unbound hatch reads its actual location; a bound hatch keeps reading the recorded value. TOPCE displays the bound value when installed.
 
 ## 1.4.0 highlights
 
@@ -39,4 +45,4 @@ RedstoneInterface.newRedstone(string machineId, string name).build()
 RedstoneInterface.newRedstone(string machineId, string name, int operator).build()
 ```
 
-Use the sidebar for the detailed Chinese pages with exact registry names, UI behavior, configuration keys, and troubleshooting. Start with [[Getting Started|Getting-Started]], [[Components|Components-Overview]], or the [[1.4.0 release notes|Version-1.4.0]].
+Use the sidebar for the detailed Chinese pages with exact registry names, UI behavior, configuration keys, and troubleshooting. Start with [[Getting Started|Getting-Started]], [[Components|Components-Overview]], or the [[1.5.0 release notes|Version-1.5.0]].
