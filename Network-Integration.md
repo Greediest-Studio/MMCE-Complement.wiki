@@ -1,5 +1,13 @@
 # ME、Flux 与其他网络兼容
 
+## AE 分支与存储接口
+
+AE2UEL 与 AE2S 二选一；AE2S 还需要 Cleanroom / Java 25 / AppliedCompatibility，气体使用该分支的原生 MekEng。
+[[安装与依赖|Getting-Started]] 列出组合，[[AE2S 兼容说明|AE2S-Compatibility]] 区分历史游戏验收和当前回归测试。
+
+存储型多方块可用 `ae_storage_access_port` 直接接入 ME；`storage_interaction_assembly` 是无 GUI 的管道容器，不能直接接 ME 导线。
+两者与控制器共享实际库存，详见 [[存储访问接口|Storage-Interfaces]]。
+
 ## ME 连接共享仓（1.4.1+）
 
 注册名：`mmce_complement:me_connection_share_hatch`。将其写入已成型机器并连接有电的 AE 网络后，同机未接入外部网络的 ME 仓室会自动共享该网络。共享仓自身不消耗频道；被共享仓室仍按原规则计费。已连接其他网络的仓室不会被强制合并；多个共享仓连接不同网络时配方检查失败，断线或拆机后临时连接会自动清理。
@@ -79,4 +87,3 @@ GUI 基于 MMCE 的 ME 机械物品输入总线，左侧附加：
 ## 多个数据接口
 
 MMCE 原有机器可以同时收集多个数据接口。数据输入总成是本模组提供的特殊合并仓：在其所属配方组的数据数值检查中，它的对应数值优先级最高。普通智能数据接口之间的处理仍遵循 MMCE 自身规则。
-

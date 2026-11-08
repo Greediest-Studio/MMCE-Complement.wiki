@@ -74,6 +74,13 @@ fluid_energy_ratios <
 
 默认两者都使用对应 MMCE 流体仓容量：100、400、1000、2000、4500、8000、16000、32000。它们是字符串字段，因为 Forge 1.12 配置无法精确表示 long；可以分别调整到 long 上限。
 
+## 单台存储器的容量
+
+多方块存储器的基础容量定义在机器 JSON 的 `storage` 对象，不在全局 cfg 中。
+脚本 `setMaxItemSlots`、`setMaxFluidSlots`、`setMaxGasSlots` 与流体/气体容量设置只修改当前控制器，随 NBT 保存。
+个别槽位可有不同容量；批量设置默认容量会清除单槽覆盖。缩容不会自动销毁内容。
+详见 [[多方块存储器|Multiblock-Storage]] 与 [[存储脚本|Storage-Controller-CraftTweaker]]。
+
 ## 配置修改后的验证
 
 1. 重启实例，不要只依赖资源重载。
@@ -81,4 +88,3 @@ fluid_energy_ratios <
 3. 放置新仓并重新形成机器。
 4. 对已有 TileEntity 测试区块卸载/重载和存档重启。
 5. 客户端和服务端分发完全相同的配置，尤其是容量和性能倍率。
-

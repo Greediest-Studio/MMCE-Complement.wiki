@@ -1,6 +1,9 @@
 # ME 机械总成
 
-ME 机械总成使用统一的 4×4、共 16 个混合槽。每个槽位在同一时刻可承载一种物品、流体或 Mekanism 气体；流体和气体按正常方格大小渲染，不会拉成长条。四种总成需要 AE2 Extended Life、Mekanism 与 Mekanism Energistics 的对应通道。
+ME 机械总成使用统一的 4×4、共 16 个混合槽。每个槽位在同一时刻可承载一种物品、流体或 Mekanism 气体；流体和气体按正常方格大小渲染，不会拉成长条。四种总成需要所选 AE 分支、MMCE 兼容 API、Mekanism 与对应气体扩展；AE2S 还需要 AppliedCompatibility 和原生 MekEng。详见 [[安装说明|Getting-Started]]。
+
+`me_full_exposure_assembly` 从 ME 网络拉取内容；`storage_interaction_assembly` 直接暴露多方块存储器供管道存取。
+这是两个不同方块，后者无 GUI、不接 ME 导线，见 [[存储访问接口|Storage-Interfaces]]。
 
 ## ME 机械输入总成
 

@@ -2,6 +2,20 @@
 
 所有注册名均以 `mmce_complement:` 开头。表中的“变体”表示同一个方块 ID 通过 metadata/blockstate 提供多个等级。
 
+AE2UEL 与 AE2S 二选一；AE2S 需要官方 AppliedCompatibility。下表的气体、能量和魔力功能还需对应通道及兼容 API；CrazyAE 原生 AE2S 组合未完成验收。详见 [[安装说明|Getting-Started]]。
+
+## 存储与数据样板
+
+| 组件 | 注册路径 | 说明 |
+| --- | --- | --- |
+| 多方块存储控制器 | `<机器路径>_storage_controller`，沿用机器命名空间 | JSON `variant: storage` 动态注册 |
+| ME 存储访问端口 | `ae_storage_access_port` | 直接接 ME，带原生存储总线设置 |
+| 存储交互总成 | `storage_interaction_assembly` | 管道容器，无 GUI、不接 ME 导线 |
+| ME 数据机械样板供应器 | `me_data_pattern_provider` | 36 槽，单样板数据标记 |
+| ME 数据机械样板供应器 II | `me_data_pattern_provider_ii` | 144 槽，单样板数据标记 |
+
+上述固定路径以 `mmce_complement:` 为命名空间；动态控制器例外。参见 [[存储器|Multiblock-Storage]]、[[存储接口|Storage-Interfaces]] 和 [[样板供应器|ME-Pattern-Provider-II]]。
+
 ## 通用与性能组件
 
 | 组件 | 注册路径 | 变体/备注 |
@@ -38,21 +52,21 @@
 | --- | --- | --- |
 | 无线通量网络输入仓 | `flux_input_hatch` | Flux Networks |
 | 无线通量网络输出仓 | `flux_output_hatch` | Flux Networks |
-| ME 机械能源输入总线 | `me_energy_input_bus` | AE2 EL + CrazyAE 能源通道 |
-| ME 机械能源输出总线 | `me_energy_output_bus` | AE2 EL + CrazyAE 能源通道 |
-| ME 机械魔力输入总线 | `me_mana_input_bus` | AE2 EL + CrazyAE + Modular Magic |
-| ME 机械魔力输出总线 | `me_mana_output_bus` | AE2 EL + CrazyAE + Modular Magic |
-| ME 机械矿物词典输入总线 | `me_ore_dict_input_bus` | AE2 EL + MMCE ME 物品总线 |
-| ME 机械物品库存输入总线 | `me_item_inventory_input_bus` | AE2 EL + MMCE ME 物品组件 |
-| ME 机械流体库存输入总线 | `me_fluid_inventory_input_bus` | AE2 EL + MMCE ME 流体组件 |
-| ME 机械气体库存输入总线 | `me_gas_inventory_input_bus` | AE2 EL + Mekanism + Mekanism Energistics |
-| ME 机械输入总成 | `me_input_assembly` | AE2 EL + Mekanism Energistics，16 个混合槽 |
+| ME 机械能源输入总线 | `me_energy_input_bus` | 所选 AE 分支 + CrazyAE 能源通道 |
+| ME 机械能源输出总线 | `me_energy_output_bus` | 所选 AE 分支 + CrazyAE 能源通道 |
+| ME 机械魔力输入总线 | `me_mana_input_bus` | 所选 AE 分支 + CrazyAE + Modular Magic |
+| ME 机械魔力输出总线 | `me_mana_output_bus` | 所选 AE 分支 + CrazyAE + Modular Magic |
+| ME 机械矿物词典输入总线 | `me_ore_dict_input_bus` | 所选 AE 分支 + MMCE ME 物品总线 |
+| ME 机械物品库存输入总线 | `me_item_inventory_input_bus` | 所选 AE 分支 + MMCE ME 物品组件 |
+| ME 机械流体库存输入总线 | `me_fluid_inventory_input_bus` | 所选 AE 分支 + MMCE ME 流体组件 |
+| ME 机械气体库存输入总线 | `me_gas_inventory_input_bus` | 所选 AE 分支 + Mekanism + Mekanism Energistics |
+| ME 机械输入总成 | `me_input_assembly` | 所选 AE 分支 + Mekanism Energistics，16 个混合槽 |
 | ME 机械库存输入总成 | `me_inventory_input_assembly` | 同上，主动拉取与永久保留库存 |
 | ME 机械输出总成 | `me_output_assembly` | 同上，16 个混合输出槽 |
 | ME 机械全暴露总成 | `me_full_exposure_assembly` | 同上，无过滤器，全库存暴露 |
-| ME 机械样板供应器 II | `me_pattern_provider_ii` | AE2 EL + MMCE ME 物品组件，144 个样板槽 |
-| ME 频道输入仓 | `me_channel_input_hatch` | AE2 EL + MMCE ME 物品组件，配方运行时动态占用频道 |
-| ME 连接共享仓 | `me_connection_share_hatch` | AE2 EL；[使用说明](Network-Integration) |
+| ME 机械样板供应器 II | `me_pattern_provider_ii` | 所选 AE 分支 + MMCE ME 物品组件，144 个样板槽 |
+| ME 频道输入仓 | `me_channel_input_hatch` | 所选 AE 分支 + MMCE ME 物品组件，配方运行时动态占用频道 |
+| ME 连接共享仓 | `me_connection_share_hatch` | 所选 AE 分支；[使用说明](Network-Integration) |
 
 ## MMCE Addons 组件
 
@@ -86,4 +100,3 @@
 - 某些旧 metadata 为保持存档兼容并不按显示顺序连续。用注册名 + 正确 metadata 引用，不要随意重排已有存档中的方块。
 
 详细使用方式见 [[ME 库存输入总线|ME-Inventory-Buses]]、[[ME 机械总成|ME-Assemblies]]、[[ME 机械样板供应器 II|ME-Pattern-Provider-II]]、[[ME 频道输入仓|ME-Channel]]和[[红石控制与信号接口|Redstone-Hatches]]。
-

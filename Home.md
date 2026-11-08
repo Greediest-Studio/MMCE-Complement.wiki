@@ -2,9 +2,20 @@
 
 MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edition（MMCE）](https://www.curseforge.com/minecraft/mc-mods/modular-machinery-community-edition) 附属模组。它为整合包作者提供附属模块结构、配方条件、自动化仓室、高并行处理组件，以及 AE2、Flux Networks 和 Mekanism 等兼容能力。
 
-当前文档对应版本：**1.5.0**。
+当前文档对应版本：**1.6.2**。
 
 > 本 Wiki 主要面向整合包作者。玩家可以从“组件总览”开始；机器 JSON 与脚本作者建议依次阅读“快速开始 → 附属模块 → CraftTweaker API → 配置参考”。
+
+## 1.6.2 存储与兼容
+
+- [[多方块存储器：JSON、控制器与自动化|Multiblock-Storage]]
+- [[ME 存储访问端口与存储交互总成|Storage-Interfaces]]
+- [[存储控制器脚本与动态容量|Storage-Controller-CraftTweaker]]
+- [[AE2UEL / AE2S 依赖与验证边界|AE2S-Compatibility]]
+- [[1.6.2 功能与兼容说明|Version-1.6.2]]
+- [[完整中文总览|Chinese-Overview]] · [[English overview|English-Home]]
+
+存储交互总成只连接管道，无 GUI、不接 ME 导线；直接接 ME 请使用存储访问端口。两者共享控制器实际库存，增加接口不会增加容量。
 
 ## 从这里开始
 
@@ -64,4 +75,3 @@ MMCE Complement 是面向 Minecraft 1.12.2 的 [Modular Machinery Community Edit
 - [GitHub 源码与问题反馈](https://github.com/Greediest-Studio/MMCE-Complement)
 - [发布版本](https://github.com/Greediest-Studio/MMCE-Complement/releases)
 - [[English summary|English-Home]]
-

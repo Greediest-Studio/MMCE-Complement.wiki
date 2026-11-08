@@ -12,6 +12,13 @@
 
 本模组扩展 MMCE 的 `RecipePrimer` 与 `IMachineController`。
 
+## 存储控制器
+
+`controller.asStorageController()` 返回 `mods.modularmachinery.IMachineStorageController` 或 null。
+它继承 `IMachineController`，支持容量、三类库存查询和模拟存取、唯一槽位编号，以及动态修改槽数/单槽容量。
+修改前检查 `storageAvailable`；只能在服务端主线程操作已成型存储器。缩容有损时返回 false。
+完整方法表与示例见 [[存储控制器 CraftTweaker API|Storage-Controller-CraftTweaker]]。
+
 ## ME 频道输入
 
 ```zenscript
@@ -55,7 +62,7 @@ mods.modularmachinery.RecipeBuilder.newBuilder(
     .build();
 ```
 
-模块条件会在配方开始、重启以及运行过程中持续检查。运行中失去必需模块或出现禁止模块时，配方会返回相应失败状态。
+模块结构在主结构检查中解析。配方开始前的 pre-tick 与结束 tick 边界读取模块快照；普通运行 tick 不重复匹配结构。运行中失去必需模块或出现禁止模块，会在检查刷新后的边界返回对应失败状态。
 
 ## 控制器查询
 
@@ -92,7 +99,7 @@ MMEvents.onControllerGUIRender("elysia_reactor", function(event as ControllerGUI
 });
 ```
 
-如果始终显示“无”，依次确认：主结构最近执行过检测、模块结构与旋转坐标正确、父模块生效、没有冲突模块、脚本 ID 与 JSON 大小写完全一致。可用 `/data get block` 或 NBT 工具检查控制器的 `mmceComplementModules`；有效模块应出现在该列表中。
+如果始终显示“无”，依次确认：主结构最近执行过检测、模块结构与旋转坐标正确、父模块生效、没有冲突模块、脚本 ID 与 JSON 大小写完全一致。可用适用于 1.12.2 的 NBT 查看工具检查控制器的 `mmceComplementModules`；有效模块应出现在该列表中。
 
 ## 命名红石数据
 
@@ -166,4 +173,3 @@ recipe
 - `moduleList` 适合动态 GUI/诊断，配方判定直接使用 `withModule`/`withoutModule`。
 - 不要把 `as-upgrade` 与 `hasModule` 混为一谈：`as-upgrade=false` 只关闭同名升级，不会阻止模块本身生效。
 - `addMEChannelInput`、红石注册和控制器红石 API 都应使用稳定名称；发布后修改名称会使旧机器 GUI 标签和脚本不再对应。
-

@@ -1,65 +1,54 @@
 # 安装、依赖与快速开始
 
-## 环境
+当前文档对应 **MMCE Complement 1.6.2 / Minecraft 1.12.2**。下载客户端和服务端使用的正常安装 JAR `mmce_complement-1.6.2.jar`，不要将 sources、dev 或 verification harness 当作模组安装。
 
-- Minecraft：**1.12.2**
-- Forge：使用与你的 MMCE/整合包兼容的 1.12.2 Forge 版本
-- 必需：Modular Machinery Community Edition、GeckoLib 3
-- CraftTweaker：MMCE 本身的脚本环境需要它；本模组的附属模块脚本 API 也依赖该环境
+## 选择 AE 分支
 
-把 `mmce_complement-1.4.4.jar` 放入客户端和服务端的 `mods` 文件夹。多人游戏必须保证两端版本一致；升级前请先备份世界和配置。
+| 环境 | 必需组合 | 气体网络扩展 |
+| --- | --- | --- |
+| AE2UEL | 兼容 MMCE 的 Forge 1.12.2 环境、MMCE、AE2 Extended Life、MixinBooter，以及 MMCE 自身要求的依赖 | Mekanism + 对应 UEL 的 Mekanism Energistics |
+| AE2S / Supergiant | Cleanroom 0.6.8+、Java 25、MMCE、AE2S、官方 AppliedCompatibility 1.0.1、MixinBooter，以及 MMCE 自身要求的依赖 | Mekanism + 原生 MekEng / Applied Mekanistics 1.2.1 |
+
+**AE2UEL 和 AE2S 二选一**。AppliedCompatibility 在 AE2S 环境注册旧 AE ID 是正常桥接行为，不需要再安装 UEL。AE2S 的完整依赖、构建步骤、历史验收组合和当前验证边界见 [[AE2S 兼容说明|AE2S-Compatibility]]。
+
+CraftTweaker 2 和特定 MMCE 版本要求的 GeckoLib 等前置应按 MMCE 的依赖安装。GeckoLib 对 Complement 本身不是额外的强依赖。仅在机器内部或普通管道使用气体时需要 Mekanism；将气体接入 ME 时再增加对应分支的网络扩展。
 
 ## 可选兼容
 
 | 功能 | 条件 |
 | --- | --- |
-| 无线通量网络输入/输出仓 | Flux Networks 及其兼容 API |
-| ME 机械矿物词典输入总线 | AE2 Extended Life 与 MMCE 的 ME 物品总线 |
-| ME 物品/流体库存输入总线、样板供应器 II、ME 频道输入仓 | AE2 Extended Life 与 MMCE 的 ME 物品组件 |
-| ME 机械能源输入/输出总线 | AE2 Extended Life + CrazyAE 对应能源通道 |
-| ME 机械魔力输入/输出总线 | AE2 Extended Life + CrazyAE + Modular Magic 对应能力 |
-| ME 气体库存总线、混合 ME 总成 | AE2 Extended Life + Mekanism + Mekanism Energistics |
-| 流体仓与普通总成中的气体 | Mekanism；安装后自动使用气体兼容 TileEntity |
-| JEI 配方与 ME 频道图标 | JEI/HEI，由 MMCE 当前显示环境决定 |
+| ME 物品/流体库存总线、数据/二级样板供应器、频道仓、连接共享仓、存储访问端口 | 所选 AE 分支及 MMCE 兼容 API；AE2S 还需要 AppliedCompatibility |
+| 气体库存总线和混合 ME 总成 | Mekanism + 所选 AE 分支的气体扩展及 MMCE 兼容 API |
+| 普通流体仓/总成、存储交互总成的气体能力 | Mekanism |
+| 无线通量仓 | Flux Networks |
+| 能源总线 | CrazyAE 对应能源通道；未完成原生 AE2S 验收 |
+| 魔力总线 | CrazyAE、MMCE 内置 Modular Magic API；未完成原生 AE2S 验收 |
+| 可配置生物群系/维度检测仓、机械绑定工具 | MMCE Addons |
+| 检测仓绑定信息展示 | The One Probe CE |
+| 配方/结构预览 | JEI 或 HEI，依 MMCE 环境 |
 
-可选模组缺失时，本模组不会注册相应组件；机器 JSON 若仍引用该组件会加载失败。
+组件按模组与实际 API 类动态注册。机器 JSON 引用的方块必须在两端都存在。可选功能更多说明见 [[组件总览|Components-Overview]]。
 
-## 第一次启动
+## 第一次使用
 
-1. 启动一次游戏，让 Forge 生成 `config/mmce_complement.cfg`。
-2. 关闭游戏后修改倍率、总成容量和流体释能表。
-3. 用 JEI/HEI 确认仓室名称、等级和当前 tooltip 数值。
-4. 在 MMCE 的 machinery 目录中编写机器 JSON，并把本模组方块作为普通模块化组件引用。
-5. 修改配置或机器定义后，完整重启客户端/服务端进行发布前验证。
-
-## JSON 中引用方块
-
-本模组命名空间是 `mmce_complement`。例如：
+1. 安装相同版本的模组和依赖到客户端、服务端。
+2. 启动生成 `config/mmce_complement.cfg`；停服后修改性能倍率等配置。
+3. 在 MMCE machinery 目录编写机器 JSON，将仓室作为普通结构 `parts` 引用。
+4. 附属结构写入顶层 `modules`；存储机器增加 `variant` 和 `storage` 字段。
+5. 新增控制器或注册名后完整重启，使用 JEI/HEI 或选择工具核对结构和朝向。
 
 ```json
-{
-  "x": 1,
-  "y": 0,
-  "z": 0,
-  "elements": ["mmce_complement:batch_hatch"]
-}
+{ "x": 1, "y": 0, "z": 0, "elements": ["mmce_complement:batch_hatch"] }
 ```
 
-有 metadata/变体的方块，请沿用 MMCE 对带 metadata 方块的原生写法。不要根据创造栏显示顺序猜 metadata；以 JEI 导出、已有机器定义或“组件总览”中的说明为准。
+带等级方块应使用 MMCE 正确的 metadata 写法。以 JEI、结构导出或实际注册信息为准，不根据创造栏排序猜测。
 
-## 推荐的发布前流程
+## 常用指南
 
-1. 在干净测试实例中只安装必需依赖与本模组，确认能进入主菜单。
-2. 再加入整合包的可选网络模组，确认对应组件注册且 GUI 可打开。
-3. 分别验证机器形成、拆除、区块重载和服务端重启后的状态。
-4. 对附属模块验证四种状态：缺失、完整、依赖缺失、发生冲突。
-5. 对性能仓使用已知时长/耗能的配方验证倍率，并检查工厂的特殊自定义线程未被线程仓放大。
-6. 修改 `mmce_complement.cfg` 后再次验证 tooltip 与实际行为一致。
+- [[附属模块：依赖、冲突、仓室与模型|Attachment-Modules]]
+- [[多方块存储器：定义、控制器与自动化|Multiblock-Storage]]
+- [[存储接口：ME 端口和管道交互总成|Storage-Interfaces]]
+- [[存储脚本：查询、存取、唯一槽位与动态容量|Storage-Controller-CraftTweaker]]
+- [[配置文件参考|Configuration]] · [[故障排查|Troubleshooting]]
 
-## 从旧版本升级
-
-- 1.4.0 会保存四重流体仓的等级，并在区块加载后恢复正确的每槽容量；这修复了重进存档后容量变成 25 mB 的问题。
-- 无线通量输入/输出仓的新建默认值为 10,000 FE 缓存、800,000 FE/t 传输速率。已有方块会继续读取自身 NBT。
-- 新增 ME 和红石方块都按可选依赖动态注册。若机器 JSON 引用了这些方块，请确保服务端和客户端依赖完全一致。
-- 升级后至少测试一次机器形成/拆除、区块重载、ME 网络重算和脚本重载。
-
+从旧版本升级后检查形成/拆除、区块重载、ME 网络重算与脚本。存储控制器保存实际内容，搬运或替换前先转移库存。
