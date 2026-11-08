@@ -72,4 +72,4 @@
 AE2UEL 与 AE2S 共用机器定义、存储交互总成和脚本 API。
 ME 存储访问端口分别使用各自的存储总线实现。AE2S 需要 Cleanroom、Java 25 和
 AppliedCompatibility；ME 气体访问还需该分支对应的 MekEng，不能混装两种 AE 主模组。
-依赖与实际验证范围见 [AE2S 兼容说明](AE2S-Compatibility)。
+各 AE 分支的依赖与使用方式见 [AE2S 兼容说明](AE2S-Compatibility)。

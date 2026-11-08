@@ -1,6 +1,6 @@
 # 安装、依赖与快速开始
 
-当前文档对应 **MMCE Complement 1.6.2 / Minecraft 1.12.2**。下载客户端和服务端使用的正常安装 JAR `mmce_complement-1.6.2.jar`，不要将 sources、dev 或 verification harness 当作模组安装。
+当前文档对应 **MMCE Complement 1.6.2 / Minecraft 1.12.2**。从[发布页](https://github.com/Greediest-Studio/MMCE-Complement/releases)下载客户端和服务端使用的安装 JAR `mmce_complement-1.6.2.jar`，安装时使用普通 JAR，sources 和 dev 文件供开发使用。
 
 ## 选择 AE 分支
 
@@ -9,7 +9,7 @@
 | AE2UEL | 兼容 MMCE 的 Forge 1.12.2 环境、MMCE、AE2 Extended Life、MixinBooter，以及 MMCE 自身要求的依赖 | Mekanism + 对应 UEL 的 Mekanism Energistics |
 | AE2S / Supergiant | Cleanroom 0.6.8+、Java 25、MMCE、AE2S、官方 AppliedCompatibility 1.0.1、MixinBooter，以及 MMCE 自身要求的依赖 | Mekanism + 原生 MekEng / Applied Mekanistics 1.2.1 |
 
-**AE2UEL 和 AE2S 二选一**。AppliedCompatibility 在 AE2S 环境注册旧 AE ID 是正常桥接行为，不需要再安装 UEL。AE2S 的完整依赖、构建步骤、历史验收组合和当前验证边界见 [[AE2S 兼容说明|AE2S-Compatibility]]。
+**AE2UEL 和 AE2S 二选一**。AppliedCompatibility 在 AE2S 环境注册旧 AE ID 是正常桥接行为，不需要再安装 UEL。各分支的依赖组合与可用功能见 [[AE2S 兼容说明|AE2S-Compatibility]]。
 
 CraftTweaker 2 和特定 MMCE 版本要求的 GeckoLib 等前置应按 MMCE 的依赖安装。GeckoLib 对 Complement 本身不是额外的强依赖。仅在机器内部或普通管道使用气体时需要 Mekanism；将气体接入 ME 时再增加对应分支的网络扩展。
 
@@ -21,8 +21,8 @@ CraftTweaker 2 和特定 MMCE 版本要求的 GeckoLib 等前置应按 MMCE 的�
 | 气体库存总线和混合 ME 总成 | Mekanism + 所选 AE 分支的气体扩展及 MMCE 兼容 API |
 | 普通流体仓/总成、存储交互总成的气体能力 | Mekanism |
 | 无线通量仓 | Flux Networks |
-| 能源总线 | CrazyAE 对应能源通道；未完成原生 AE2S 验收 |
-| 魔力总线 | CrazyAE、MMCE 内置 Modular Magic API；未完成原生 AE2S 验收 |
+| 能源总线 | CrazyAE 对应能源通道及其兼容 API |
+| 魔力总线 | CrazyAE、MMCE 内置 Modular Magic API 及其对应通道 |
 | 可配置生物群系/维度检测仓、机械绑定工具 | MMCE Addons |
 | 检测仓绑定信息展示 | The One Probe CE |
 | 配方/结构预览 | JEI 或 HEI，依 MMCE 环境 |

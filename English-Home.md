@@ -4,9 +4,9 @@ This page documents MMCE Complement **1.6.2** for Minecraft 1.12.2.
 
 [中文 Wiki](Chinese-Overview) · [Attachment Modules Guide](Attachment-Modules-English)
 
-New storage references: [multiblock storage](Multiblock-Storage),
+Storage guides: [multiblock storage](Multiblock-Storage),
 [ME and pipe interfaces](Storage-Interfaces),
-[storage scripting and live capacity changes](Storage-Controller-CraftTweaker),
+[CraftTweaker support and storage scripting](CraftTweaker-API),
 and [AE2S compatibility](AE2S-Compatibility) (detailed references in Chinese).
 
 ## About
@@ -35,7 +35,7 @@ All registry names use the `mmce_complement:` namespace. When an optional depend
 
 Install one AE branch. AE2S requires Cleanroom 0.6.8+, Java 25 and official AppliedCompatibility 1.0.1.
 Native gas storage uses MekEng / Applied Mekanistics 1.2.1; UEL uses its matching Mekanism Energistics.
-Optional CrazyAE energy/mana integrations have not completed native AE2S acceptance testing.
+CrazyAE energy/mana components require their dedicated channels and compatibility APIs; AE2S itself does not supply those channels.
 
 ## Multiblock storage
 
@@ -65,7 +65,7 @@ if (storage != null && storage.storageAvailable) {
 
 `setMaxGasSlots`, `setGasCapacityInSlot`, `setFluidSlotCapacity` and `setGasSlotCapacity` are also available.
 Counts must be 1–4096; capacities must be positive int values. Changes require a formed server-side machine on the main thread.
-Deleting occupied tail slots or shrinking below current contents returns false and leaves the operation unchanged.
+When item slots shrink, tail stacks move into retained empty slots first; overflow drops at the controller as it does when the controller is broken. Fluid/gas tail tanks must be empty before removal, and tank capacities cannot shrink below their current contents.
 Overrides persist with the individual controller and do not edit the shared machine definition.
 Bulk capacity setters reset individual overrides and set the default for new tanks.
 Read an individual tank's actual capacity with `getFluidCapacityInSlot` or `getGasCapacityInSlot`.

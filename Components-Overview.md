@@ -2,7 +2,7 @@
 
 所有注册名均以 `mmce_complement:` 开头。表中的“变体”表示同一个方块 ID 通过 metadata/blockstate 提供多个等级。
 
-AE2UEL 与 AE2S 二选一；AE2S 需要官方 AppliedCompatibility。下表的气体、能量和魔力功能还需对应通道及兼容 API；CrazyAE 原生 AE2S 组合未完成验收。详见 [[安装说明|Getting-Started]]。
+AE2UEL 与 AE2S 二选一；AE2S 需要官方 AppliedCompatibility。下表的气体、能量和魔力功能还需对应通道及兼容 API；AE2S 本身不提供 CrazyAE 的能源与魔力通道。详见 [[安装说明|Getting-Started]]。
 
 ## 存储与数据样板
 

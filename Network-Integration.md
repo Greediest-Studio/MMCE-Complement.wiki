@@ -3,7 +3,7 @@
 ## AE 分支与存储接口
 
 AE2UEL 与 AE2S 二选一；AE2S 还需要 Cleanroom / Java 25 / AppliedCompatibility，气体使用该分支的原生 MekEng。
-[[安装与依赖|Getting-Started]] 列出组合，[[AE2S 兼容说明|AE2S-Compatibility]] 区分历史游戏验收和当前回归测试。
+[[安装与依赖|Getting-Started]] 列出组合，[[AE2S 兼容说明|AE2S-Compatibility]] 介绍各分支的安装组合和可用功能。
 
 存储型多方块可用 `ae_storage_access_port` 直接接入 ME；`storage_interaction_assembly` 是无 GUI 的管道容器，不能直接接 ME 导线。
 两者与控制器共享实际库存，详见 [[存储访问接口|Storage-Interfaces]]。

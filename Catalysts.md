@@ -5,9 +5,9 @@ MMCE Complement 1.4.4 提供三种独立催化剂需求：原版物品催化剂�
 ## CraftTweaker
 
 ```zenscript
-.addCatalystInput(<item:minecraft:diamond>, ["§e物品效果"], [modifier])
+.addCatalystInput(<minecraft:diamond>, ["§e物品效果"], [modifier])
 .addFluidCatalystInput(<liquid:water> * 10000, ["§e流体效果"], [modifier])
-.addGasCatalystInput(<gas:mekanism:hydrogen> * 10000, ["§e气体效果"], [modifier])
+.addGasCatalystInput(<gas:hydrogen> * 10000, ["§e气体效果"], [modifier])
 .setChance(0.75f)
 .setMaxCatalyst(2)
 ```
@@ -21,7 +21,7 @@ MMCE Complement 1.4.4 提供三种独立催化剂需求：原版物品催化剂�
 ```
 
 ```json
-{"type":"gas_catalyst","io-type":"input","gas":"mekanism:hydrogen","amount":10000,"chance":0.75}
+{"type":"gas_catalyst","io-type":"input","gas":"hydrogen","amount":10000,"chance":0.75}
 ```
 
 气体需求类型仅在 Mekanism 存在时注册。流体和气体催化剂在 JEI/HEI 中显示为对应的流体槽/气体槽，并附带催化剂说明和自定义 tooltip。
